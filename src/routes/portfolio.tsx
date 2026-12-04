@@ -64,10 +64,9 @@ function PortfolioPage() {
           </div>
           <div className="mt-8 divide-y divide-foreground/10 border-y border-foreground/10">
             {projects.map((p) => (
-              <Link
+              <a
                 key={p.slug}
-                to="/portfolio/$slug"
-                params={{ slug: p.slug }}
+                href={p.htmlPage ?? `/portfolio/${p.slug}`}
                 className="group flex flex-col gap-3 py-6 transition-colors hover:bg-foreground/5 md:flex-row md:items-center md:justify-between"
               >
                 <div className="flex items-center gap-4 md:gap-6">
@@ -83,7 +82,7 @@ function PortfolioPage() {
                     {p.category}
                   </span>
                 </div>
-              </Link>
+              </a>
             ))}
           </div>
         </div>
