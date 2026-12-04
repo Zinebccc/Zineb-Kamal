@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>loose — Sportswear • Yoga • Chill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3f1;--card:#fff;--ink:#6e4f5b;--mute:#8b8586;--olive:#8a9a5b;--pink:#ebc5c9;--orange:#f5a55f;--line:#e4dcda;
+--serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Helvetica Neue',Arial,sans-serif;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1a1c;--card:#2a2326;--ink:#e9d3da;--mute:#a79da0;--line:#3d3337;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1a1c;--card:#2a2326;--ink:#e9d3da;--mute:#a79da0;--line:#3d3337;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap}
+nav a.on{background:var(--ink);color:var(--bg)}
+section{max-width:1040px;margin:0 auto;padding:84px 24px}
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.logo{font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(88px,20vw,190px);line-height:1;color:var(--ink);text-shadow:.06em .06em 0 var(--pink);margin:0}
+.tag{letter-spacing:.35em;text-transform:uppercase;color:var(--mute);font-size:clamp(11px,2.4vw,16px);margin-top:18px}
+h2{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(28px,5vw,44px);margin:0 0 8px}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--mute);margin:0 0 8px;border-bottom:1px solid var(--pink);padding-bottom:10px}
+.timeline{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
+.step{position:relative;padding:20px 0}
+.step .dot{position:absolute;left:0;width:16px;height:16px;border-radius:50%;background:var(--olive);top:0}
+.step h4{margin:18px 0 6px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute);font-weight:400}
+.step p{margin:0;font-size:14px;letter-spacing:.06em}
+.step.down{margin-top:34px}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:8px;height:3px;background:var(--olive);border-radius:3px}
+.pins{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:32px}
+.pin{padding:34px 22px;border-radius:18px;background:var(--card);font-size:18px;letter-spacing:.05em;border:1px solid var(--line)}
+.pin.olive{color:var(--olive)}.pin.orange{color:var(--orange)}.pin.pink{color:#d99aa2}.pin.plum{color:var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:32px;border-top:1px solid var(--olive)}
+.split>div{padding:28px 28px 0}.split>div:first-child{border-right:1px solid var(--olive)}
+.split h5{font-style:italic;letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:400;margin:0 0 20px;color:var(--mute)}
+.who{font-family:var(--serif);font-style:italic;font-weight:700;font-size:34px;margin:0}
+.age{color:#d99aa2;font-style:italic;letter-spacing:.2em;font-size:13px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.pill{padding:6px 18px;border-radius:99px;font-size:14px;letter-spacing:.1em;border:1px solid var(--ink)}
+.p0{background:var(--olive);color:#fff;border-color:var(--olive)}.p1{background:var(--orange);color:#fff;border-color:var(--orange)}.p2{background:var(--pink);color:#6e4f5b;border-color:var(--pink)}
+.vs{border:1px solid var(--ink);border-radius:99px;padding:12px 26px;margin-bottom:18px;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--ink)}
+.vs.us{background:var(--ink);color:var(--orange);text-decoration:none;display:flex;gap:14px;align-items:baseline}
+.vs.us b{font-family:var(--serif);font-style:italic;color:var(--pink);font-size:24px}
+.lead{color:var(--olive);letter-spacing:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chip{padding:16px 26px;border-radius:99px;font-size:15px;letter-spacing:.25em;text-transform:uppercase}
+.m0{background:#cfd9ad;color:#4a5530}.m1{background:#f5b57a;color:#6b3a10}.m2{background:var(--pink);color:#6e4f5b}.m3{background:#e0007f;color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.tab{font:inherit;font-size:13px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 18px;border-radius:99px;cursor:pointer}
+.tab.on{background:var(--olive);border-color:var(--olive);color:#fff}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.cat h4{margin:0 0 10px;color:var(--olive);letter-spacing:.25em;text-transform:uppercase;font-size:13px;font-weight:400}
+.cat ul{list-style:none;margin:0;padding:0}
+.cat li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.sw{display:flex;gap:4px;align-items:center}.sw i{width:16px;height:16px;border-radius:3px;display:block}
+.note{font-size:12px;color:var(--mute);margin-top:14px}
+.tp{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+dl{margin:0;display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--mute);border-radius:6px;background:var(--card)}
+dl>div{padding:12px 14px;border:1px solid var(--line)}
+dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}dd{margin:0;font-weight:600}
+.swatchbox{border-radius:12px;background:linear-gradient(135deg,#4f9e78,#7bc29a);min-height:140px;display:flex;align-items:flex-end;padding:14px;color:#fff;letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:32px 0}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.phase small{letter-spacing:.25em;text-transform:uppercase;color:var(--olive)}
+.phase h4{font-family:var(--serif);font-style:italic;font-size:22px;margin:0}
+.phase p{margin:0;font-style:italic}.phase em{margin-top:auto;padding-top:18px;color:var(--orange)}
+.phase.dark{background:var(--ink);color:#fff}.phase.dark small{color:var(--orange)}
+.dist{background:var(--olive);color:#fff;border-radius:16px;padding:28px}
+.dist h3{font-family:var(--serif);font-style:italic;margin:0 0 14px;font-size:26px}
+.dist ul{margin:0;padding-left:18px;columns:2;column-gap:32px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.box.dark{background:var(--ink);color:#fff;border:0}.box.dark h3{font-family:var(--serif);font-style:italic;font-size:28px;margin:6px 0}
+.scale{position:relative;height:3px;background:var(--mute);margin:44px 8px 30px;border-radius:3px}
+.scale i{position:absolute;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--mute)}
+.scale i.us{background:var(--orange);left:66%;width:18px;height:18px;top:-8px}
+.scale b{position:absolute;left:66%;top:-40px;font-family:var(--serif);font-style:italic;font-size:22px;transform:translateX(-20%)}
+.scale span{position:absolute;top:16px;font-size:11px;color:var(--mute);letter-spacing:.1em;white-space:nowrap}
+footer{text-align:center;padding:40px;color:var(--mute);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media (max-width:760px){.timeline{grid-template-columns:1fr;padding-left:26px}.timeline::before{left:7px;right:auto;top:0;bottom:0;width:3px;height:auto}.step .dot{left:-26px;top:22px}.step.down{margin-top:0}
+.split,.tp,.row2{grid-template-columns:1fr}.split>div:first-child{border-right:0}.dist ul{columns:1}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+<a href="#top">Loose</a><a href="#concept">Concept</a><a href="#positionnement">Positionnement</a><a href="#univers">Univers</a><a href="#collection">Plan de co</a><a href="#techpack">Tech pack</a><a href="#vente">Vente</a>
+</nav>
+
+<section id="top" class="hero">
+<h1 class="logo">loose</h1>
+<div class="tag">Sportswear • Yoga • Chill</div>
+</section>
+
+<section id="concept">
+<p class="eyebrow">Concept</p>
+<h2>Le sport devient une pause.</h2>
+<ol id="timeline" class="timeline"></ol>
+<p class="eyebrow" style="margin-top:72px">Concept board</p>
+<div id="pins" class="pins"></div>
+</section>
+
+<section id="positionnement">
+<p class="eyebrow">Positionnement</p>
+<h2>Pour qui ? Contre quoi ?</h2>
+<div class="split reveal">
+<div><h5>Pour qui ?</h5>
+<p class="who">La déliée</p><div class="age">19 – 35 ans</div>
+<div class="pills"><span class="pill p0">Pilates</span><span class="pill p1">Soft life</span><span class="pill p2">Studio trendy</span><span class="pill">Hot girl walk</span></div>
+<p>Une génération qui pratique le sport pour se sentir bien avant de vouloir paraître performante, et qui choisit ses marques sur leurs valeurs autant que sur leur style.</p></div>
+<div><h5>Contre quoi ?</h5>
+<div class="vs">lululemon, alo yoga<br>Compression, Performance</div>
+<div class="vs us"><b>loose</b><span>Respiration, Confort</span></div>
+<p class="lead">Le marché du legging premium est aujourd’hui saturé sur un seul axe : la compression et la performance. Loose ouvre un second axe encore inoccupé, le confort et le relâchement, sur le même segment de prix et la même exigence de qualité.</p></div>
+</div>
+</section>
+
+<section id="univers">
+<p class="eyebrow">Brand moodboard</p>
+<h2>L’univers</h2>
+<div id="mood" class="chips"></div>
+</section>
+
+<section id="collection">
+<p class="eyebrow">Plan de co</p>
+<h2>La collection</h2>
+<div id="tabs" class="tabs"></div>
+<div id="plan" class="plan"></div>
+<p class="note">Intitulés des pièces donnés à titre descriptif ; pastilles = coloris prévus par pièce.</p>
+</section>
+
+<section id="techpack">
+<p class="eyebrow">Tech pack</p>
+<h2>Soleil Tank</h2>
+<div class="tp reveal">
+<dl id="tech"></dl>
+<div>
+<div class="swatchbox">Cotton jersey</div>
+<p>Encolure et emmanchures finies en biais coton. Dos à découpe basse, volant froncé sur élastique, signature <em>loose</em> brodée sur la bande d’encolure.</p>
+</div>
+</div>
+</section>
+
+<section id="vente">
+<p class="eyebrow">Stratégie de vente</p>
+<h2>Comment loose se vend ?</h2>
+<div id="phases" class="phases"></div>
+<div class="dist reveal"><small style="letter-spacing:.25em;text-transform:uppercase">Distribution &amp; disponibilité</small>
+<h3>Disponible dans les studios de yoga et pilates les plus trendy</h3><ul id="dist"></ul></div>
+<div class="row2">
+<div class="box reveal"><small style="letter-spacing:.25em;text-transform:uppercase;color:var(--mute)">Positionnement prix</small>
+<div class="scale"><i style="left:0"></i><b>loose</b><i class="us"></i><i style="right:0"></i><span style="left:-8px">Uniqlo, H&amp;M</span><span style="right:-8px">Lululemon, alo</span></div>
+<p>L’écart de prix se justifie par le coton bio et l’expérience de la marque.</p></div>
+<div class="box dark reveal"><small style="letter-spacing:.25em;text-transform:uppercase;color:var(--orange)">Indicateur clé</small>
+<h3>Le taux de rachat</h3><small>Après un premier event ou drop</small>
+<p style="color:var(--orange)">Est plus parlant que le volume de ventes brut au lancement.</p></div>
+</div>
+</section>
+
+<footer>loose — Sportswear • Yoga • Chill</footer>
+<script>
+"use strict";
+const SWATCH = {
+    plum: "#6e4f5b", magenta: "#e0007f", peach: "#fbcba3", olive: "#8a9a5b",
+};
+const steps = [
+    { label: "Problématique", lines: ["Le sportswear comprime,", "le polyester domine,", "même là où le corps transpire le plus."] },
+    { label: "Loose", lines: ["Coton bio, coupes amples,", "coloré et fun."] },
+    { label: "Concept", lines: ["Le sport devient une pause."] },
+    { label: "Events", lines: ["Retraite yoga,", "pilates au bord de la Seine."] },
+    { label: "Availability", lines: ["Studios de sport,", "site web."] },
+];
+const pins = [
+    { text: "Inspired by the roots of yoga.", tone: "plum" },
+    { text: "Organic cotton & natural comfort.", tone: "orange" },
+    { text: "Freedom of movement.", tone: "olive" },
+    { text: "Y2K sportswear nostalgia.", tone: "olive" },
+    { text: "Holi-inspired vibrant colors.", tone: "pink" },
+    { text: "Relaxed silhouettes.", tone: "pink" },
+];
+const mood = ["Calm", "Indian yoga", "Vintage", "00’s yoga mom", "India", "Retreat"];
+const plan = [
+    { title: "Vestes", pieces: [
+            { name: "Veste cache-cœur nouée", colors: ["plum", "magenta", "peach"] },
+            { name: "Sweat manches 3/4", colors: ["olive", "peach"] },
+            { name: "Veste ouverte à nouer", colors: ["olive", "peach"] }
+        ] },
+    { title: "Tops", pieces: [
+            { name: "Top ruché manches courtes", colors: ["peach", "magenta"] },
+            { name: "Débardeur croisé", colors: ["magenta", "olive", "plum"] },
+            { name: "Tee col V", colors: ["olive"] },
+            { name: "Soleil Tank (T04)", colors: ["magenta", "peach", "olive"] }
+        ] },
+    { title: "Shorts", pieces: [
+            { name: "Jupe-short évasée", colors: ["peach", "plum"] },
+            { name: "Jupe ruchée à cordons", colors: ["magenta", "olive"] }
+        ] },
+    { title: "Pants", pieces: [
+            { name: "Pantalon large", colors: ["peach"] },
+            { name: "Sarouel froncé", colors: ["olive", "magenta", "plum"] },
+            { name: "Flare taille ruchée", colors: ["plum", "peach"] }
+        ] },
+];
+const tech = [
+    ["Style", "Soleil Tank"], ["Style number", "T04"], ["Fabric", "Cotton jersey"],
+    ["Size", "S"], ["Fit stage", "1"], ["Date", "18/01/2026"],
+    ["Season", "SS26"], ["Category", "W"], ["Finition", "Biais coton"],
+];
+const phases = [
+    { tag: "Phase 1", title: "Vente directe", body: "Précommande de la capsule inaugurale, en ligne et via les réseaux.", punch: "Le yoga matinal comme moteur d’acquisition." },
+    { tag: "Phase 2", title: "Wholesale sélectif", body: "Quelques studios de yoga et pilates déjà partenaires des events.", punch: "La marque adoptée par la scène, pas vendue partout.", dark: true },
+    { tag: "Phase 3", title: "Expansion ciblée", body: "Villes à forte culture yoga et pilates : Londres, New York, Copenhague.", punch: "Pop-up éphémère lié à une retraite locale." },
+];
+const distribution = [
+    "Points de vente à l’accueil du studio",
+    "Code promo partenaire réservé aux élèves des studios",
+    "Gifting aux profs de pilates et yoga pour porter la marque pendant les cours",
+    "Disponibilité volontairement limitée",
+];
+const $ = (id) => document.getElementById(id);
+function renderTimeline() {
+    $("timeline").innerHTML = steps.map((s, i) => `
+    <li class="step ${i % 2 ? "down" : "up"} reveal">
+      <span class="dot"></span>
+      <h4>${s.label}</h4>
+      <p>${s.lines.join("<br>")}</p>
+    </li>`).join("");
+}
+function renderPins() {
+    $("pins").innerHTML = pins.map(p => `<div class="pin ${p.tone} reveal">${p.text}</div>`).join("");
+    $("mood").innerHTML = mood.map((m, i) => `<span class="chip m${i % 4} reveal">${m}</span>`).join("");
+}
+function renderPlan(filter) {
+    const cats = filter === "Tout" ? plan : plan.filter(c => c.title === filter);
+    $("plan").innerHTML = cats.map(c => `
+    <div class="cat reveal"><h4>${c.title}</h4>
+      <ul>${c.pieces.map(p => `
+        <li><span>${p.name}</span>
+          <span class="sw">${p.colors.map(k => `<i style="background:${SWATCH[k]}"></i>`).join("")}</span>
+        </li>`).join("")}</ul></div>`).join("");
+    observe();
+}
+function renderPlanTabs() {
+    const tabs = ["Tout", ...plan.map(c => c.title)];
+    $("tabs").innerHTML = tabs.map((t, i) => `<button class="tab${i === 0 ? " on" : ""}" data-t="${t}">${t}</button>`).join("");
+    $("tabs").addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b)
+            return;
+        document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
+        b.classList.add("on");
+        renderPlan(b.getAttribute("data-t") || "Tout");
+    });
+}
+function renderTech() {
+    $("tech").innerHTML = tech.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+}
+function renderSales() {
+    $("phases").innerHTML = phases.map(p => `
+    <article class="phase ${p.dark ? "dark" : ""} reveal">
+      <small>${p.tag}</small><h4>${p.title}</h4><p>${p.body}</p><em>${p.punch}</em>
+    </article>`).join("");
+    $("dist").innerHTML = distribution.map(d => `<li>${d}</li>`).join("");
+}
+let io = null;
+function observe() {
+    if (!("IntersectionObserver" in window)) {
+        document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+        return;
+    }
+    io = io || new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) {
+            en.target.classList.add("in");
+            io.unobserve(en.target);
+        } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+}
+function initNav() {
+    const links = Array.from(document.querySelectorAll("nav a"));
+    const sections = links.map(a => document.querySelector(a.getAttribute("href") || ""));
+    window.addEventListener("scroll", () => {
+        const y = window.scrollY + 120;
+        sections.forEach((s, i) => { if (s)
+            links[i].classList.toggle("on", s.offsetTop <= y && s.offsetTop + s.offsetHeight > y); });
+    }, { passive: true });
+}
+renderTimeline();
+renderPins();
+renderPlanTabs();
+renderPlan("Tout");
+renderTech();
+renderSales();
+initNav();
+observe();
+
+</script>
+</body>
+</html>
