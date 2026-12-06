@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
 import { projects } from "@/data/projects";
+import { withBasePath } from "@/lib/paths";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
@@ -66,7 +67,7 @@ function PortfolioPage() {
             {projects.map((p) => (
               <a
                 key={p.slug}
-                href={p.htmlPage ?? `/portfolio/${p.slug}`}
+                href={withBasePath(p.htmlPage ?? `/portfolio/${p.slug}`)}
                 className="group flex flex-col gap-3 py-6 transition-colors hover:bg-foreground/5 md:flex-row md:items-center md:justify-between"
               >
                 <div className="flex items-center gap-4 md:gap-6">
