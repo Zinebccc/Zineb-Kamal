@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
+import { withBasePath } from "@/lib/paths";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -302,7 +303,7 @@ function ResumePage() {
             ].map((c) => (
               <a
                 key={c.label}
-                href={c.href}
+                href={withBasePath(c.href)}
                 className="group block border-t border-foreground/20 pt-4"
               >
                 <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
